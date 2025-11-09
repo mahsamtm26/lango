@@ -1,0 +1,560 @@
+/* 1. Use a more-intuitive box-sizing model */
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+/* 2. Remove default margin */
+* {
+  margin: 0;
+}
+
+/* 3. Enable keyword animations */
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    interpolate-size: allow-keywords;
+  }
+}
+
+body {
+  /* 4. Add accessible line-height */
+  line-height: 1.5;
+  /* 5. Improve text rendering */
+  -webkit-font-smoothing: antialiased;
+}
+
+/* 6. Improve media defaults */
+img, picture, video, canvas, svg {
+  display: block;
+  max-width: 100%;
+}
+
+/* 7. Inherit fonts for form controls */
+input, button, textarea, select {
+  font: inherit;
+}
+
+/* 8. Avoid text overflows */
+p, h1, h2, h3, h4, h5, h6 {
+  overflow-wrap: break-word;
+}
+
+/* 9. Improve line wrapping */
+p {
+  text-wrap: pretty;
+}
+h1, h2, h3, h4, h5, h6 {
+  text-wrap: balance;
+}
+
+/*
+  10. Create a root stacking context
+*/
+#root, #__next {
+  isolation: isolate;
+}
+
+
+
+:root{
+    /* colors */
+
+    --color-white:hsla(0, 0%, 100%, 1);
+    --color-black:hsla(0, 0%, 0%, 1);
+    --color-orange:hsla(7, 86%, 63%, 1);
+    --color-btn:hsla(17, 90%, 45%, 1);
+    --color-lightGray:hsla(60, 18%, 96%, 1);
+    --color-text:hsla(0, 0%, 57%, 1);
+    --color-banner:hsla(46, 71%, 92%, 1);
+
+ /* typography */
+
+    --fs-0:.875rem;
+    --fs-1:1rem;                     
+    --fs-2:1.125rem;
+    --fs-3:1.25rem;
+    --fs-4:1.875rem;
+    --fs-5:2.25rem;
+    --fs-6:3rem;
+
+    /*border radius  */
+
+    --radius-btn:12px;
+    --radius-36:36px;
+
+ /* box shadow */
+
+    --shadow-1: 0 0 20px hsla(216, 14%, 14%, 0.05);
+    --shadow-2: 0 4px 28px hsla(216, 14%, 14%, 0.07);
+}
+
+body {
+  margin: 0;
+  font-family: "Roboto", Brush Script MT;
+  font-style: normal;
+  font-optical-sizing: auto;
+  font-variation-settings: "wdth" 100;
+}
+
+.container {
+  width: 980px;
+  margin-right: auto;
+  margin-left: auto;
+}
+
+.header{
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-top: 30px;
+    margin-bottom: 50px;
+}
+
+.navbar ul{
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    list-style: none;
+    gap: 18px;
+    padding-left: 12px;
+
+}
+
+.navbar ul li a{
+    text-decoration: none;
+    color: var(--color-black);
+    font-size: var(--fs-2);
+    font-weight: 400;
+    position: relative;
+    transition: color 0.3s ease;
+    -webkit-transition: color 0.3s ease;
+    -moz-transition: color 0.3s ease;
+    -ms-transition: color 0.3s ease;
+    -o-transition: color 0.3s ease;
+}
+
+.navbar ul li a::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    bottom: -5px;
+    width: 0;
+    height: 2px;
+    background: var(--color-btn);
+    transition: width 0.3s ease;
+}
+
+.navbar ul li a:hover {
+    color: var(--color-btn);
+}
+
+.navbar ul li a:hover::after {
+    width: 100%;
+}
+
+
+.hamburger{
+    display: none;
+}
+
+
+.btn {
+  text-decoration: none;
+  font-size: var(--fs-2);
+  font-weight: 400;
+  background-color: var(--color-btn);
+  color: var(--color-white);
+  border-radius: var(--radius-btn);
+  padding: 12px 24px;
+  display: inline-block;
+  -webkit-border-radius: var(--radius-btn);
+  -moz-border-radius: var(--radius-btn);
+  -ms-border-radius: var(--radius-btn);
+  -o-border-radius: var(--radius-btn);
+    transition: all 0.3s ease;
+}
+
+.btn:hover{
+    background: hsla(17, 90%, 35%, 1);
+    box-shadow: var(--shadow-2);
+    transform: translateY(-2px);
+}
+.banner {
+  background-color: var(--color-orange);
+  color: var(--color-white);
+  border-radius: 40px;
+  padding-left: 32px;
+  display: flex;
+  align-items: center;
+}
+.banner-title {
+  font-size: var(--fs-6);
+  font-weight: 900;
+  margin: 0;
+}
+.banner-desc {
+  font-size: var(--fs-1);
+  font-weight: 500;
+  margin: 24px 0;
+}
+
+.banner-content{
+    padding-top: 121px;
+    animation: fadeUp 1s ease forwards;
+}
+
+@keyframes fadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+#countries{
+    margin-top: 80px;
+    margin-bottom: 80px;
+}
+
+.travel_content{
+    margin-bottom: 12px;
+
+}
+
+.travel_content h2{
+    font-size: var(--fs-4);
+    color: var(--color-black);
+    font-weight: 700;
+}
+
+.travel_content p{
+    font-size: var(--fs-1);
+    color: var(--color-text);
+    font-weight: 400;
+
+}
+
+.Countries_wrapper{
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    list-style: none;
+    padding-left: 0;
+
+
+}
+
+.Country_card{
+    display: flex;
+    align-items: center;
+    flex-direction: column;
+    background: var(--color-lightGray);
+    gap: 16px;
+    border-radius: var(--radius-36);
+    -webkit-border-radius: var(--radius-36);
+    -moz-border-radius: var(--radius-36);
+    -ms-border-radius: var(--radius-36);
+    -o-border-radius: var(--radius-36);
+    width: 233px;
+    height: 290px;
+    padding-top: 16px;
+    padding-bottom: 16px;
+    transition: all 0.3s ease;
+  cursor: pointer;
+}
+
+.Country_card:hover {
+  transform: translateY(-8px) scale(1.05);
+  box-shadow: var(--shadow-2);
+  background: #fff;
+}
+
+.Country_card img {
+  transition: transform 0.3s ease;
+}
+
+.Country_card:hover img {
+  transform: scale(1.1);
+}
+
+.Countries_wrapper li{
+    display: inline-block;
+}
+
+.Country_card h3{
+    color: var(--color-black);
+    text-align: center;
+    font-size:var(--fs-3) ;
+}
+
+.Country_card p{
+    padding-bottom: 16px;
+    font-size: var(--fs-0);
+    color: var(--color-text);
+    font-weight: 400;
+}
+
+#get-ready {
+  background-color: var(--color-banner);
+}
+
+.banner_wrapper{
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 56px 0;
+}
+
+.banner_title h2{
+    font-size: var(--fs-5);
+}
+
+#how-long{
+    margin-top: 80px;
+}
+
+.info_time h3{
+    font-size: var(--fs-4);
+    font-weight: 700;
+    color: var(--color-black);
+
+}
+
+.info_time p{
+    font-size: var(--fs-1);
+    font-weight: 400;
+    color: var(--color-text);
+    
+}
+
+.info_ex{
+  margin-top: 80px;
+}
+
+.info_ex h3{
+  font-size: 2rem;
+  color: var(--color-black);
+  font-weight: 700;
+}
+
+.info_ex p, .info_ex_text{
+  font-size: var(--fs-1);
+  color: var(--color-text);
+  font-weight: 400;
+  margin-top: 12px;
+
+}
+
+
+.info_ex_text p{
+  display: flex;
+  align-items: center;
+  line-height: 15px;
+}
+
+.info_ex_text p::before{
+  content: ".";
+  margin-right: 5px;
+  text-align: center;
+  color: var(--color-text);
+  font-size: 30px;
+  line-height: 0px;
+  padding-bottom: 15px;
+}
+
+footer {
+    margin-top: 44px;
+  background-color: var(--color-lightGray);
+  padding: 30px 0;
+}
+.copyright {
+  font-size: var(--fs-2);
+  color: var(--color-black);
+  margin: 0;
+}
+
+
+.navbar-container {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  position: relative;
+  margin-bottom: 30px;
+  margin-top: 30px;
+}
+
+
+.navbar {
+  display: flex;
+  gap: 20px;
+  list-style: none;
+}
+
+.navbar ul{
+  margin: 0;
+}
+
+.navbar li a {
+  text-decoration: none;
+  color: var(--color-black);
+  font-size: var(--fs-2);
+  position: relative;
+  transition: color 0.3s ease;
+}
+
+.navbar li a:hover {
+  color: var(--color-btn);
+}
+
+.hamburger {
+  display: none;
+  font-size: 28px;
+  cursor: pointer;
+}
+
+@media (max-width: 768px) {
+
+  body{
+    font-size: 14px;
+    line-height: 1.5;
+    padding: 0 10px;
+  }
+
+  .container {
+    width: 100%;
+    max-width: 100%;
+    padding: 0 16px;
+  }
+
+  h1, h2, h3 {
+    text-wrap: balance;
+  }
+
+
+  .hamburger {
+    display: block;
+  }
+
+  .navbar {
+    position: absolute;
+    top: 60px;
+    right: 0;
+    flex-direction: column;
+    background: white;
+    padding: 20px;
+    border-radius: 12px;
+    box-shadow: var(--shadow-2);
+    opacity: 0;
+    transform: translateY(-20px);
+    transition: all 0.3s ease;
+    pointer-events: none;
+  }
+
+  .navbar.active {
+    opacity: 1;
+    transform: translateY(0);
+    pointer-events: all;
+  }
+
+  .menu-backdrop {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.2);
+    backdrop-filter: blur(2px);
+    z-index: 5;
+  }
+
+  .navbar-container .navbar {
+    z-index: 10;
+  }
+
+  #hero .banner {
+    flex-direction: column;
+    padding: 24px;
+    text-align: center;
+  }
+
+  #hero .banner-content {
+    padding-top: 40px;
+  }
+
+  #hero .banner-title {
+    font-size: 1.8rem;
+  }
+
+  #hero .banner-desc {
+    font-size: 1rem;
+    margin: 16px 0 24px 0;
+  }
+
+  .banner-img {
+    width: 80%;
+    margin: 0 auto;
+    padding-top: 20px;
+  }
+
+  .Countries_wrapper {
+    flex-direction: column;
+    align-items: center;
+    gap: 20px;
+  }
+
+  .Country_card {
+    width: 90%;
+    max-width: 300px;
+    height: auto;
+    padding: 24px 0;
+  }
+
+  .travel_content h2 {
+    text-align: center;
+  }
+
+  .travel_content p {
+    text-align: center;
+    font-size: 0.9rem;
+  }
+
+  #get-ready .babber_wrapper {
+    flex-direction: column;
+    text-align: center;
+    gap: 20px;
+  }
+
+  #get-ready h2 {
+    font-size: 1.5rem;
+  }
+
+  #how-long {
+    margin-top: 60px;
+  }
+
+  .info_time h3, 
+  .info_ex h3 {
+    font-size: 1.4rem;
+    text-align: center;
+  }
+
+  .info_time p, 
+  .info_ex_text p {
+    font-size: 0.95rem;
+    text-align: justify;
+  }
+
+  .info_ex_text p {
+    line-height: 1.6;
+    margin-bottom: 10px;
+  }
+
+  footer {
+    text-align: center;
+    padding: 20px 0;
+  }
+
+  .copyright {
+    font-size: 0.9rem;
+  }
+}
+
